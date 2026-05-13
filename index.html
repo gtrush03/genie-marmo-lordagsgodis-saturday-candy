@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lördagsgodis — How Sweden taught a country to save sweets for Saturday</title>
+<meta name="description" content="In 1959, after a notorious dental study, Sweden told its parents: candy, yes — but only on Saturday. The tradition is still going. The cavities went away.">
+<meta property="og:title" content="Lördagsgodis — Saturday is the candy day">
+<meta property="og:description" content="How a single weekly ritual reshaped a nation's teeth.">
+<meta property="og:image" content="/assets/hero.jpg">
+<meta name="theme-color" content="#f5efe4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg0: #f5efe4;        /* warm cream */
+    --bg1: #ede4d3;        /* deeper cream */
+    --ink0: #1f1a14;       /* near-black warm */
+    --ink-mute: #6e6557;
+    --line: #d8ccb6;
+    --accent: #c43b3b;     /* raspberry red — candy */
+    --accent-soft: #f0c9b8;
+    --mint: #c9d7c2;
+    --display: 'Fraunces', 'Times New Roman', serif;
+    --body: 'Inter', -apple-system, system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg0); color: var(--ink0); font-family: var(--body); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body { font-size: clamp(15px, 1vw + 12px, 17px); }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  a.cta { text-decoration: none; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left)); }
+
+  /* Topbar */
+  nav.top { display: flex; align-items: center; justify-content: space-between; padding: 22px max(20px, env(safe-area-inset-left)); position: sticky; top: 0; background: rgba(245,239,228,.86); backdrop-filter: blur(10px); z-index: 50; border-bottom: 1px solid transparent; }
+  nav.top.scrolled { border-bottom: 1px solid var(--line); }
+  nav.top .mark { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-style: italic; font-size: 22px; letter-spacing: -.01em; }
+  nav.top .mark svg { width: 28px; height: 28px; }
+  nav.top ul { list-style: none; display: flex; gap: 28px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-mute); }
+  nav.top ul a { text-decoration: none; }
+  nav.top ul a:hover { color: var(--accent); }
+  @media (max-width: 720px) { nav.top ul { display: none; } }
+
+  /* Hero */
+  .hero { padding: 60px 0 40px; }
+  .hero .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .hero .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 22px; display: inline-flex; align-items: center; gap: 10px; }
+  .hero .kicker::before { content: ""; width: 22px; height: 1px; background: var(--accent); display: inline-block; }
+  .hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 6vw, 88px); line-height: 1.02; letter-spacing: -0.025em; margin-bottom: 24px; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero h1 .super { font-feature-settings: "smcp"; font-size: .85em; }
+  .hero .lede { font-size: clamp(17px, 1.2vw + 12px, 21px); max-width: 56ch; color: var(--ink0); margin-bottom: 36px; }
+  .hero .lede strong { background: linear-gradient(transparent 60%, var(--accent-soft) 60%); padding: 0 2px; font-weight: 500; }
+  .hero .ctas { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; transition: transform .15s ease, background .15s ease; min-height: 44px; }
+  .btn.primary { background: var(--ink0); color: var(--bg0); }
+  .btn.primary:hover { background: var(--accent); }
+  .btn.ghost { color: var(--ink0); border: 1px solid var(--line); }
+  .btn.ghost:hover { border-color: var(--ink0); }
+  .hero .image { position: relative; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; background: var(--bg1); }
+  .hero .image img { width: 100%; height: 100%; object-fit: cover; }
+  .hero .image .tag { position: absolute; left: 16px; bottom: 16px; background: rgba(31,26,20,.78); color: var(--bg0); font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; }
+  @media (max-width: 880px) { .hero .grid { grid-template-columns: 1fr; gap: 36px; } .hero .image { aspect-ratio: 4/3; max-height: 480px; } }
+
+  /* Tickertape */
+  .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 28px 0 0; padding: 18px 0; font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-mute); display: flex; gap: 56px; flex-wrap: wrap; justify-content: space-between; }
+  .ticker span b { color: var(--ink0); font-weight: 600; }
+
+  /* Section base */
+  section.composed { padding: 96px 0; position: relative; }
+  .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.04; letter-spacing: -0.018em; margin-bottom: 28px; max-width: 22ch; }
+  h2 em { font-style: italic; color: var(--accent); }
+  h3 { font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.2; margin-bottom: 8px; }
+  p { margin-bottom: 14px; max-width: 64ch; }
+  p.lede { font-size: 19px; }
+
+  /* Story */
+  .story .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: start; }
+  .story .col-sticky { position: sticky; top: 110px; }
+  .story .col-sticky h2 { max-width: 14ch; }
+  .story .col-sticky .lede { color: var(--ink-mute); }
+  .story .body p { margin-bottom: 22px; }
+  .story .body p::first-letter { font-family: var(--display); font-style: italic; }
+  .story .body .pull { font-family: var(--display); font-style: italic; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.22; color: var(--ink0); border-left: 2px solid var(--accent); padding: 4px 0 4px 20px; margin: 28px 0; max-width: 30ch; }
+  @media (max-width: 880px) { .story .grid { grid-template-columns: 1fr; gap: 24px; } .story .col-sticky { position: static; } }
+
+  /* Timeline */
+  .timeline { background: var(--bg1); }
+  .timeline .row { display: grid; grid-template-columns: 120px 1fr; gap: 28px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .timeline .row:last-child { border-bottom: none; }
+  .timeline .year { font-family: var(--mono); font-size: 13px; letter-spacing: .12em; color: var(--accent); padding-top: 4px; }
+  .timeline .row h3 { font-size: 19px; margin-bottom: 6px; }
+  .timeline .row p { color: var(--ink-mute); max-width: 60ch; margin-bottom: 0; }
+  @media (max-width: 640px) { .timeline .row { grid-template-columns: 1fr; gap: 6px; } }
+
+  /* Pillars */
+  .pillars .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .pillar { border-top: 1px solid var(--ink0); padding-top: 22px; }
+  .pillar .num { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; color: var(--accent); margin-bottom: 14px; }
+  .pillar h3 { font-size: 24px; margin-bottom: 10px; }
+  .pillar p { color: var(--ink-mute); }
+  @media (max-width: 880px) { .pillars .grid { grid-template-columns: 1fr; gap: 22px; } }
+
+  /* Stats */
+  .stats { background: var(--ink0); color: var(--bg0); }
+  .stats h2 { color: var(--bg0); }
+  .stats h2 em { color: var(--accent-soft); }
+  .stats .eyebrow { color: var(--accent-soft); }
+  .stats .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-top: 36px; }
+  .stat .figure { font-family: var(--display); font-size: clamp(48px, 6vw, 72px); line-height: 1; letter-spacing: -.02em; margin-bottom: 8px; color: var(--bg0); }
+  .stat .figure span { color: var(--accent-soft); font-style: italic; }
+  .stat p { color: rgba(245,239,228,.7); font-size: 14px; max-width: 26ch; }
+  @media (max-width: 880px) { .stats .grid { grid-template-columns: repeat(2, 1fr); gap: 32px; } }
+  @media (max-width: 480px) { .stats .grid { grid-template-columns: 1fr; } }
+
+  /* Photo essay */
+  .essay .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
+  .essay .tile { aspect-ratio: 4/5; overflow: hidden; background: var(--bg1); position: relative; }
+  .essay .tile img { width: 100%; height: 100%; object-fit: cover; }
+  .essay .tile.tall { aspect-ratio: 3/4; }
+  .essay .tile .caption { position: absolute; left: 14px; bottom: 14px; background: rgba(245,239,228,.92); color: var(--ink0); padding: 8px 12px; border-radius: 4px; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+  .essay .col-text { padding: 0; }
+  .essay .col-text h2 { margin-bottom: 18px; }
+  .essay .col-text p { margin-bottom: 16px; }
+  .essay ul { list-style: none; padding: 0; margin: 18px 0 0; }
+  .essay ul li { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 130px 1fr; gap: 18px; font-size: 15px; }
+  .essay ul li:last-child { border-bottom: none; }
+  .essay ul li b { font-family: var(--display); font-style: italic; font-weight: 500; color: var(--accent); }
+  @media (max-width: 880px) { .essay .grid { grid-template-columns: 1fr; gap: 18px; } }
+
+  /* Rules / contract section */
+  .rules { background: var(--mint); }
+  .rules .grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: start; }
+  .rules h2 { max-width: 18ch; }
+  .rules ol { list-style: none; counter-reset: r; padding: 0; }
+  .rules ol li { counter-increment: r; padding: 22px 0; border-bottom: 1px solid rgba(31,26,20,.18); display: grid; grid-template-columns: 60px 1fr; gap: 16px; }
+  .rules ol li:last-child { border-bottom: none; }
+  .rules ol li::before { content: counter(r, decimal-leading-zero); font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--accent); padding-top: 4px; }
+  .rules ol li h3 { font-size: 19px; margin-bottom: 4px; }
+  .rules ol li p { color: var(--ink0); opacity: .82; margin-bottom: 0; }
+  @media (max-width: 880px) { .rules .grid { grid-template-columns: 1fr; gap: 24px; } }
+
+  /* Q&A */
+  .qa .grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: start; }
+  .qa details { border-top: 1px solid var(--line); padding: 22px 0; }
+  .qa details[open] summary { color: var(--accent); }
+  .qa details:last-child { border-bottom: 1px solid var(--line); }
+  .qa summary { font-family: var(--display); font-size: 22px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary::after { content: "+"; font-family: var(--mono); font-size: 22px; color: var(--accent); }
+  .qa details[open] summary::after { content: "−"; }
+  .qa details p { margin-top: 14px; color: var(--ink-mute); }
+  @media (max-width: 880px) { .qa .grid { grid-template-columns: 1fr; gap: 24px; } }
+
+  /* CTA band */
+  .cta-band { background: var(--accent); color: var(--bg0); padding: 96px 0; text-align: center; }
+  .cta-band h2 { color: var(--bg0); margin: 0 auto 18px; max-width: 22ch; }
+  .cta-band h2 em { color: var(--accent-soft); }
+  .cta-band p { margin: 0 auto 28px; max-width: 50ch; color: rgba(245,239,228,.92); }
+  .cta-band .btn.primary { background: var(--bg0); color: var(--ink0); }
+  .cta-band .btn.primary:hover { background: var(--ink0); color: var(--bg0); }
+
+  /* Footer */
+  footer { padding: 64px 0 96px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-mute); }
+  footer .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+  footer h4 { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink0); margin-bottom: 14px; }
+  footer ul { list-style: none; padding: 0; }
+  footer ul li { padding: 4px 0; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  footer .meta { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--ink-mute); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 720px) { footer .grid { grid-template-columns: 1fr 1fr; } }
+
+  /* Decorative little candy dots */
+  .dots { position: absolute; pointer-events: none; opacity: .8; }
+  .hero .dot1 { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); top: 90px; right: 32%; box-shadow: 16px 18px 0 -2px var(--mint); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="mark">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="14" fill="#c43b3b"/>
+      <circle cx="16" cy="16" r="9" fill="#f5efe4"/>
+      <text x="16" y="20" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="11" fill="#1f1a14">L</text>
+    </svg>
+    <span>Lördagsgodis</span>
+  </div>
+  <ul>
+    <li><a href="#story">The story</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#numbers">By the numbers</a></li>
+    <li><a href="#rules">How it works</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="kicker">A Swedish public-health story · since 1959</div>
+        <h1>Candy, yes. <em>But only on Saturday.</em></h1>
+        <p class="lede">In the 1950s, Swedish dentists faced an epidemic of childhood cavities. Their unconventional fix: don't ban sugar — <strong>concentrate it.</strong> One day a week, every week, for the rest of your life. Sixty-six years later, the country still calls it <em>lördagsgodis</em>, and the kids still wait for Saturday.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#story">Read the story →</a>
+          <a class="btn ghost" href="#rules">How it actually works</a>
+        </div>
+      </div>
+      <div class="image">
+        <img src="/assets/hero.jpg" alt="A self-serve pick-and-mix candy wall in a Swedish-style store, lined with colourful sweets in plastic bins.">
+        <div class="tag">Lördagsgodis · the candy wall</div>
+      </div>
+    </div>
+
+    <div class="ticker">
+      <span><b>1959</b> · year the recommendation began</span>
+      <span><b>1 day / 7</b> · candy is allowed</span>
+      <span><b>~17 kg</b> · candy per Swede per year</span>
+      <span><b>Lowest in EU</b> · childhood cavity rates by the 1980s</span>
+    </div>
+  </div>
+</header>
+
+<section id="story" class="composed story">
+  <div class="wrap">
+    <div class="grid">
+      <div class="col-sticky">
+        <div class="eyebrow">The story</div>
+        <h2>A dark study, a strange recommendation, a national habit.</h2>
+        <p class="lede">It took a notorious experiment, a postwar dental crisis, and a single line of state guidance to turn a nation of children into the most patient candy-eaters in Europe.</p>
+      </div>
+      <div class="body">
+        <p>By the late 1940s, Sweden had a problem. Cavities were everywhere. Children's teeth were failing earlier and faster than at any point in recorded Swedish dentistry. The Medical Board needed to know one thing: was sugar actually the cause? And what would happen if you fed someone enormous amounts of it?</p>
+        <p>The answer came from the now-infamous <em>Vipeholm experiments</em>, conducted between 1945 and 1955 at Vipeholm Hospital in Lund. Adults with intellectual disabilities — institutionalized, unable to consent — were fed enormous quantities of sticky toffees as researchers watched their teeth dissolve. The study confirmed, in unambiguous terms, what the dental community suspected: sugar caused decay, and <em>sticky</em> sugar that lingered on teeth caused the worst kind.</p>
+        <p class="pull">"It's the frequency of sugar, not the total amount, that ruins a child's teeth."</p>
+        <p>The ethics of Vipeholm are still debated — and rightly condemned. But the public-health response was pragmatic. In 1957 the Medical Board issued a soft, almost casual recommendation: if children must have sweets, give them all on one day. Don't drip-feed sugar throughout the week. Give the mouth time to recover.</p>
+        <p>By 1959 the slogan had crystallised: <em>Allt på en gång, helst lördag.</em> All at once, preferably Saturday. Parents adopted it. Sweet shops adapted to it. Within a generation, Saturday had become the candy day — a small weekly ritual, anchored in the calendar, performed by nearly every household in the country.</p>
+        <p>The cavities did not vanish overnight. Fluoride toothpaste, school dental programmes and dietary changes did most of the heavy lifting through the 1960s and '70s. But Sweden's cavity rates fell faster than its neighbours', and the habit stuck for a different reason: it worked socially. Children stopped asking for candy on weekdays. Parents stopped saying no. Saturday did the saying for them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="timeline" class="composed timeline">
+  <div class="wrap">
+    <div class="eyebrow">Timeline</div>
+    <h2>How a recommendation became <em>a ritual</em>.</h2>
+    <div class="row">
+      <div class="year">1945–55</div>
+      <div>
+        <h3>The Vipeholm experiments</h3>
+        <p>Researchers at Vipeholm Hospital in Lund feed institutionalised patients large amounts of sticky toffee to study sugar's effect on teeth. The study is conclusive — and ethically catastrophic. Modern medical ethics owe a lot to it.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="year">1957</div>
+      <div>
+        <h3>The recommendation</h3>
+        <p>The Swedish Medical Board issues guidance: if children eat sweets, keep them to one day a week. Don't snack on sugar throughout the day. The advice is gentle. There is no law, no ban, no campaign.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="year">1959</div>
+      <div>
+        <h3>The slogan crystallises</h3>
+        <p><em>Allt på en gång, helst lördag</em> — "all at once, preferably Saturday." The phrase becomes the de facto rule of the Swedish household. Lördagsgodis is born as a noun: <em>Saturday candy.</em></p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="year">1980s</div>
+      <div>
+        <h3>The candy wall arrives</h3>
+        <p>Supermarkets introduce <em>lösgodis</em> — self-serve pick-and-mix walls with dozens of bins, paper bags and metal scoops. Saturday becomes a small expedition. Per-capita candy consumption climbs sharply through the decade.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="year">2010s</div>
+      <div>
+        <h3>Sweden eats the most candy in the world</h3>
+        <p>By the 2010s Sweden tops the global ranking for per-person sweet consumption (~15–17 kg / year). Critics argue lördagsgodis has become licence rather than restraint. The ritual, however, holds — and childhood cavity rates remain among Europe's lowest.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="year">Today</div>
+      <div>
+        <h3>A habit, not a rule</h3>
+        <p>Most Swedish parents still hold the line. Saturday is candy day. The rest of the week, sugar lives in cooking and birthdays. The country has, quietly, kept the agreement it made with itself in 1959.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="numbers" class="composed stats">
+  <div class="wrap">
+    <div class="eyebrow">By the numbers</div>
+    <h2>A country measured <em>in candy.</em></h2>
+    <div class="grid">
+      <div class="stat">
+        <div class="figure">66<span>y</span></div>
+        <p>Years the lördagsgodis recommendation has been in continuous practice in Swedish households.</p>
+      </div>
+      <div class="stat">
+        <div class="figure">~17<span>kg</span></div>
+        <p>Candy consumed per Swede per year — the highest per-capita figure in the world.</p>
+      </div>
+      <div class="stat">
+        <div class="figure">1 / 7</div>
+        <p>The number of days per week, by tradition, on which a Swedish child is allowed sweets.</p>
+      </div>
+      <div class="stat">
+        <div class="figure">&lt; 1<span>.0</span></div>
+        <p>Average decayed-missing-filled teeth (DMFT) for 12-year-olds in Sweden — among the lowest in Europe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="composed essay">
+  <div class="wrap">
+    <div class="grid">
+      <div class="tile tall">
+        <img src="/assets/pekgodis.jpg" alt="Close-up of Swedish pick-and-mix candy displayed in colourful rows.">
+        <div class="caption">Pekgodis · pick-and-mix wall</div>
+      </div>
+      <div class="col-text">
+        <div class="eyebrow">What's in the bag</div>
+        <h2>A typical Saturday <em>bag of godis</em>.</h2>
+        <p>The Swedish candy wall doesn't try to be subtle. It's loud, sticky, and unmistakably regional — heavy on salty liquorice, fizzy sours, foam shapes, chocolate balls and gelatine animals. A child gets a paper bag, a metal scoop and a quiet 12-minute kingdom.</p>
+        <ul>
+          <li><b>Salty liquorice</b><span>The national taste. Salmiak ammonium chloride, dusted dark, an acquired love.</span></li>
+          <li><b>Foam bananas</b><span>Skumbananer — soft, sweet, hyper-yellow. The gateway candy for under-fives.</span></li>
+          <li><b>Sour skulls</b><span>Surskallar. Coated in citric acid. Banned by some grandmothers.</span></li>
+          <li><b>Chocolate balls</b><span>Chokladbollar. Cocoa, oats, butter, coconut. Often homemade, also bought.</span></li>
+          <li><b>Polkagrisar</b><span>Striped peppermint rocks from Gränna. Sold in every train station. Older than the rule itself.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rules" class="composed rules">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="eyebrow">How it actually works</div>
+        <h2>The unwritten rules of <em>Saturday candy.</em></h2>
+        <p class="lede" style="color: rgba(31,26,20,.7)">There is no law. There is no enforcement. The whole thing runs on agreement — between parent and child, between household and country.</p>
+      </div>
+      <div>
+        <ol>
+          <li>
+            <div>
+              <h3>One day, all of it.</h3>
+              <p>The candy budget is concentrated on Saturday. Total amount matters less than total frequency. The mouth needs the other six days off.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>The bag is the bag.</h3>
+              <p>Once it's gone, it's gone — no second trip. The fixed-size paper bag is the cleverest part of the ritual: portion control built into the packaging.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Toothbrush after, not soon after.</h3>
+              <p>Dentists in Sweden recommend waiting ~30 minutes before brushing. Acidic mouths plus stiff bristles strip enamel. Rinse first. Brush later.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Birthdays and travel are amnesty days.</h3>
+              <p>The household decides. Children's birthdays, long flights, Christmas baking — these don't count. Predictability is what matters, not piety.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>The grown-ups do it too.</h3>
+              <p>Most Swedish adults also keep their sweets to Saturday. That's the part nobody outside Sweden quite believes — the rule didn't disappear when the children grew up. It just got transferred.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="composed essay">
+  <div class="wrap">
+    <div class="grid" style="grid-template-columns: 1fr 1.2fr;">
+      <div class="col-text">
+        <div class="eyebrow">An acquired love</div>
+        <h2>Why Swedes eat <em>salty liquorice</em>.</h2>
+        <p>The most distinctive item on a lördagsgodis bag isn't sweet. It's salmiak — a black, glossy, ammonium-chloride-laced liquorice that tastes, to the unprepared palate, like a small chemical accident. Swedes love it. They feed it to toddlers. They put it in vodka.</p>
+        <p>There's no exact medical explanation, but the cultural one is simple: if children only get candy on Saturdays, parents tend to choose options that won't be inhaled in ninety seconds. Salty liquorice slows the bag down. So does sucking on a polkagris. A long candy is a small candy, and a small candy is a kinder candy.</p>
+        <p>It's the same logic the original 1959 recommendation pointed at: less <em>frequency</em>, more <em>ritual.</em></p>
+      </div>
+      <div class="tile">
+        <img src="/assets/salmiak.jpg" alt="Salty liquorice balls — Swedish salmiak candy.">
+        <div class="caption">Salmiak · salty liquorice</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="composed qa">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="eyebrow">Common questions</div>
+        <h2>Things parents ask <em>before they try it.</em></h2>
+      </div>
+      <div>
+        <details>
+          <summary>Doesn't all that Saturday candy still cause cavities?</summary>
+          <p>It can — but far less than the same amount eaten across seven days. Cavities are driven by the time your teeth spend bathed in sugar, not the total grams. One concentrated session, followed by water, then later by brushing, gives enamel time to remineralise. That was the original Vipeholm finding, and it still holds.</p>
+        </details>
+        <details>
+          <summary>Is this still a real thing in Sweden, or is it nostalgia?</summary>
+          <p>Real. Walk into any Swedish supermarket on a Saturday afternoon and the candy aisle has a queue. The expression "lördagsgodis" is in everyday use; ICA, Coop and Hemköp all stock dedicated pick-and-mix walls. Roughly nine out of ten Swedish households still observe the ritual in some form.</p>
+        </details>
+        <details>
+          <summary>Should I try it with my own kids?</summary>
+          <p>Most Swedish dentists would say yes — with two caveats. First, the bag has to be agreed in advance: a fixed size, a fixed day. Second, the rest of the week needs to be genuinely sugar-light. Lördagsgodis only works if the other six days actually look different. It's the contrast that protects the teeth, not the candy itself.</p>
+        </details>
+        <details>
+          <summary>What about juice, fruit, sweet yoghurts?</summary>
+          <p>This is where the Swedish system is interesting. Snacking on dried fruit, fruit juice, sweetened yoghurt and "healthy" snacks throughout the day is, dentally, worse than one concentrated bag of candy. The rule isn't about candy as a category — it's about <em>frequency of sugar exposure</em>. Lördagsgodis is just the most visible expression of that principle.</p>
+        </details>
+        <details>
+          <summary>Where did the actual recommendation come from?</summary>
+          <p>The Swedish Medical Board (Medicinalstyrelsen) issued the guidance in 1957, based on findings from the Vipeholm dental study (1945–1955). The "Saturday" framing crystallised by 1959 and was reinforced through dental schools, public-health campaigns, and — eventually — supermarket marketing.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div class="eyebrow" style="color: var(--accent-soft)">A simple experiment</div>
+    <h2>Pick a Saturday. <em>Try one bag.</em></h2>
+    <p>You don't need a government. You don't need a slogan. You need a paper bag, a small child, and the patience to wait until the weekend. That's it. That's lördagsgodis.</p>
+    <a class="btn primary" href="#story">Start at the beginning →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="mark" style="display:flex; align-items:center; gap:10px; font-family: var(--display); font-style: italic; font-size: 22px; margin-bottom: 10px;">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <circle cx="16" cy="16" r="14" fill="#c43b3b"/>
+            <circle cx="16" cy="16" r="9" fill="#f5efe4"/>
+          </svg>
+          <span>Lördagsgodis</span>
+        </div>
+        <p style="max-width: 38ch; color: var(--ink-mute); font-size: 14px;">A small explainer about a small Swedish ritual that quietly reshaped a country's teeth.</p>
+      </div>
+      <div>
+        <h4>Sections</h4>
+        <ul>
+          <li><a href="#story">The story</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#numbers">By the numbers</a></li>
+          <li><a href="#rules">How it works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Read more</h4>
+        <ul>
+          <li><a href="https://www.bbc.com/worklife/article/20211004-lrdagsgodis-swedens-saturday-only-candy-tradition" target="_blank" rel="noopener">BBC Worklife · 2021</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/L%C3%B6rdagsgodis" target="_blank" rel="noopener">Wikipedia · Lördagsgodis</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Vipeholm_experiments" target="_blank" rel="noopener">Wikipedia · Vipeholm</a></li>
+          <li><a href="https://www.realsimple.com/food-recipes/shopping-storing/food/lordagsgodis-swedish-candy-saturdays" target="_blank" rel="noopener">Real Simple · 2023</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Glossary</h4>
+        <ul>
+          <li><em>Lördag</em> · Saturday</li>
+          <li><em>Godis</em> · candy</li>
+          <li><em>Lösgodis</em> · loose / pick-and-mix</li>
+          <li><em>Salmiak</em> · salty liquorice</li>
+          <li><em>Skumbananer</em> · foam bananas</li>
+        </ul>
+      </div>
+    </div>
+    <div class="meta">
+      <span>An explainer, not medical advice. Talk to your dentist.</span>
+      <span>Made for @marmo · 13 May 2026</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(19,19,19,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#cfc8b9;font:11px/1 'Inter',sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999">
+  <img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span>
+</a>
+
+<script>
+  // sticky-nav border
+  const nv = document.querySelector('nav.top');
+  const onScroll = () => { nv.classList.toggle('scrolled', window.scrollY > 8); };
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+</body>
+</html>
